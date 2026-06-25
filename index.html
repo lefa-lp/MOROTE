@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>整体院MOROTE | 戸田市唯一・慢性腰痛専門院</title>
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   カラーパレット定義
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+  --white:      #ffffff;
+  --bg-pale:    #eef9fc;
+  --bg-light:   #cceef5;
+  --teal-pale:  #99dfe9;
+  --teal-light: #40c6db;
+  --teal-mid:   #00afcc;
+  --teal-dark:  #0095ad;
+  --teal-deep:  #007a91;
+  --red:        #ff5500;
+  --red-dark:   #e04a00;
+  --red-pale:   #fff0e6;
+  --text-dark:  #111827;
+  --text-mid:   #374151;
+  --text-light: #6b7280;
+  --border:     #b3e8f2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Hiragino Kaku Gothic Pro', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  background: #d0edf3;
+  color: var(--text-dark);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ━━ LP本体 ━━ */
+.lp {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 0 60px rgba(0,175,204,.2);
+}
+
+/* PC全幅レイアウト用：セクション内コンテンツの最大幅 */
+@media (min-width: 1024px) {
+  .sec-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+/* ━━━━━━━━━━━━━━━━━━
+   アニメーション
+━━━━━━━━━━━━━━━━━━ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes floatBtn {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ━━━━━━━━━━━━━━━━━━
+   ヘッダー
+━━━━━━━━━━━━━━━━━━ */
+.lp-header {
+  background: var(--teal-deep);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--teal-light);
+  transition: box-shadow .3s;
+}
+.lp-header.scrolled {
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+}
+.lp-logo { font-size: 18px; font-weight: 900; color: #fff; letter-spacing: .03em; }
+.lp-logo span { color: var(--teal-light); }
+.lp-logo-sub { font-size: 11px; color: rgba(255,255,255,.72); margin-top: 1px; }
+.lp-tel { color: #fff; font-size: 13px; font-weight: bold; text-align: right; }
+.lp-tel a { color: #fff; text-decoration: none; }
+.lp-hours { font-size: 11px; color: rgba(255,255,255,.72); text-align: right; }
+
+/* ── PC用ナビゲーション（スマホでは非表示） ── */
+.header-nav {
+  display: none;
+}
+
+/* ── スマホ用CTA（PC時は非表示） ── */
+.header-sp-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-tel-btn {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #f97316, #ea6c00);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(249,115,22,.4);
+  transition: opacity .2s;
+}
+.sp-tel-btn:hover { opacity: .85; }
+.sp-line-btn {
+  display: block;
+  background: #06c755;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(6,199,85,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.sp-line-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(6,199,85,.5); }
+
+/* ━━━━━━━━━━━━━━━━━━
+   セクション共通
+━━━━━━━━━━━━━━━━━━ */
+.sec { padding: 52px 24px; border-bottom: 1px solid #e5e7eb; }
+.sec-white     { background: var(--white); }
+.sec-pale      { background: var(--bg-pale); }
+.sec-teal-bg   { background: var(--teal-dark); }
+.sec-teal-pale { background: var(--bg-light); }
+
+/* ━━ 見出し ━━ */
+.ttl-en {
+  font-size: 12px;
+  letter-spacing: .25em;
+  color: var(--teal-mid);
+  display: block;
+  text-align: center;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+.ttl-main {
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+.ttl-main .teal { color: var(--teal-dark); }
+.ttl-main .red  { color: var(--red); }
+.ttl-sub {
+  font-size: 15px;
+  color: var(--text-light);
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+/* ━━ ボタン ━━ */
+.btn-cta {
+  display: block;
+  background: linear-gradient(135deg, #04a740, #06c755, #04a740);
+  background-size: 200% auto;
+  color: #fff;
+  text-align: center;
+  padding: 18px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 12px 0;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(6,199,85,.4);
+  border: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: background-position .4s, transform .2s, box-shadow .2s;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.btn-cta:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(6,199,85,.5);
+  animation: none;
+}
+.btn-cta:active { transform: translateY(0); }
+
+.btn-line {
+  display: block;
+  background: linear-gradient(135deg, #04a740, #06c755);
+  color: #fff;
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 10px 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 3px 12px rgba(6,199,85,.35);
+}
+.btn-line:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(6,199,85,.45); }
+
+.btn-tel {
+  display: block;
+  background: linear-gradient(135deg, #f97316, #ea6c00);
+  color: #fff;
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  margin: 10px 0;
+  cursor: pointer;
+  letter-spacing: .05em;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 3px 12px rgba(249,115,22,.35);
+}
+.btn-tel:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249,115,22,.5); }
+
+.btn-outline {
+  display: block;
+  background: transparent;
+  border: 2px solid var(--teal-dark);
+  color: var(--teal-dark);
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 8px 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.btn-outline:hover { background: var(--teal-dark); color: #fff; }
+
+/* ━━ カード ━━ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(0,175,204,.08);
+  transition: box-shadow .3s, transform .3s;
+}
+.card:hover { box-shadow: 0 6px 20px rgba(0,175,204,.15); transform: translateY(-2px); }
+
+.card-teal {
+  background: var(--bg-pale);
+  border: 1px solid var(--teal-light);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.card-left {
+  border-left: 4px solid var(--teal-dark);
+  padding-left: 16px;
+}
+
+/* ━━ バッジ ━━ */
+.badge {
+  display: inline-block;
+  background: var(--teal-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: .05em;
+}
+.badge-outline {
+  display: inline-block;
+  border: 1.5px solid var(--teal-dark);
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin: 2px;
+}
+.badge-red {
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ━━ チェックリスト ━━ */
+.check-list { list-style: none; padding: 0; }
+.check-list li {
+  padding: 12px 0 12px 34px;
+  border-bottom: 1px solid #f0faf9;
+  position: relative;
+  font-size: 15px;
+  color: var(--text-mid);
+}
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--teal-dark);
+  font-weight: bold;
+  font-size: 18px;
+}
+.check-list li strong { color: var(--text-dark); }
+
+/* バツリスト */
+.x-list { list-style: none; padding: 0; }
+.x-list li {
+  padding: 12px 0 12px 30px;
+  border-bottom: 1px solid #fef2f2;
+  position: relative;
+  font-size: 15px;
+  color: var(--text-mid);
+}
+.x-list li::before {
+  content: "✗";
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* ━━ ステップ ━━ */
+.step-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0faf9;
+  align-items: flex-start;
+}
+.step-num {
+  background: var(--teal-dark);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.step-body { font-size: 15px; color: var(--text-mid); }
+.step-body strong { color: var(--text-dark); display: block; font-size: 16px; margin-bottom: 3px; }
+
+/* ━━ 医学根拠ボックス ━━ */
+.evidence-box {
+  background: var(--bg-light);
+  border: 1.5px solid var(--teal-mid);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 13px;
+  color: var(--text-dark);
+  line-height: 1.85;
+}
+.evidence-box .ev-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--teal-deep);
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+  display: block;
+}
+.evidence-box .ev-source {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 6px;
+  display: block;
+}
+.evidence-box strong { color: var(--teal-deep); }
+
+/* 警告ボックス */
+.alert-box {
+  background: var(--red-pale);
+  border: 1.5px solid #fca5a5;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 14px 0;
+  text-align: center;
+}
+.alert-box p { font-size: 22px; font-weight: 900; color: var(--red-dark); line-height: 1.5; }
+.alert-box p .red { font-size: 26px; display: block; margin-top: 4px; }
+.alert-box .sub { font-size: 13px; color: #6b2121; margin-top: 12px; font-weight: normal; line-height: 1.9; }
+
+/* ━━ 口コミ ━━ */
+/* 患者の声カード NEW */
+.voice-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 16px rgba(0,0,0,.10);
+  transition: transform .3s, box-shadow .3s;
+}
+.voice-card:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(0,0,0,.14); }
+.voice-card-banner {
+  background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+  padding: 16px 20px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.voice-card-body {
+  padding: 16px 20px 20px;
+}
+.voice-card-sub {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--teal-deep);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.voice-card-meta {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 14px;
+}
+.voice-card-photo {
+  background: linear-gradient(135deg, #e8f4f8, #cce9f0);
+  width: 70%;
+  margin-left: auto;
+  margin-right: auto;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  color: var(--teal-deep);
+  font-weight: bold;
+  gap: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.voice-card-photo span { font-size: 36px; }
+.voice-card-star { color: #f59e0b; font-size: 15px; margin-bottom: 8px; }
+.voice-card-text { font-size: 13px; color: var(--text-mid); line-height: 1.9; }
+.voice-card-disclaimer { font-size: 10px; color: var(--text-light); margin-top: 8px; }
+
+/* ━━ 特徴 ━━ */
+.feature-body-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+.feature-body-row .feature-sub {
+  flex: 1;
+  font-size: 13px;
+  min-width: 0;
+}
+.feature-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.feature-item {
+  background: var(--white);
+  border-left: 4px solid var(--teal-dark);
+  border-radius: 0 10px 10px 0;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,175,204,.08);
+  transition: box-shadow .3s, transform .3s, border-left-color .3s;
+}
+.feature-item:hover { box-shadow: 0 6px 20px rgba(0,175,204,.15); transform: translateX(4px); border-left-color: var(--teal-mid); }
+.feature-num {
+  font-size: 12px;
+  color: var(--teal-dark);
+  font-weight: bold;
+  letter-spacing: .1em;
+  margin-bottom: 4px;
+}
+.feature-ttl { font-size: 17px; font-weight: bold; color: var(--text-dark); margin-bottom: 6px; }
+.feature-sub { font-size: 14px; color: var(--text-mid); line-height: 1.9; }
+
+/* ━━ 統計グリッド ━━ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0;
+}
+.stat-item {
+  background: var(--white);
+  border: 1.5px solid var(--teal-light);
+  border-radius: 12px;
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,175,204,.12);
+  transition: transform .3s, box-shadow .3s;
+}
+.stat-item:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,175,204,.2); }
+.stat-num { font-size: 28px; font-weight: 900; color: var(--teal-deep); line-height: 1; }
+.stat-unit { font-size: 14px; }
+.stat-highlight { color: var(--red); }
+.stat-badge { font-size: 11px; color: var(--red); font-weight: bold; margin: 4px 0; }
+.stat-label { font-size: 13px; color: var(--text-mid); margin-top: 4px; line-height: 1.5; }
+.stat-source { font-size: 10px; color: var(--text-light); margin-top: 4px; }
+
+/* ━━ 料金 ━━ */
+.price-box {
+  background: var(--white);
+  border: 2.5px solid var(--teal-dark);
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  margin: 16px 0;
+  box-shadow: 0 6px 24px rgba(0,175,204,.18);
+  position: relative;
+  overflow: hidden;
+}
+.price-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal-mid), var(--teal-light), var(--teal-mid));
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+.price-original { font-size: 14px; color: var(--text-light); text-decoration: line-through; }
+.price-main { font-size: 52px; font-weight: 900; color: var(--red); line-height: 1.1; }
+.price-main sup { font-size: 20px; }
+.price-main sub { font-size: 13px; color: var(--text-light); }
+.price-note { font-size: 13px; color: var(--text-light); margin-top: 8px; line-height: 1.8; }
+
+/* 返金保証 */
+.guarantee-box {
+  background: var(--bg-pale);
+  border: 2px solid var(--teal-mid);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin: 14px 0;
+}
+.guarantee-box .g-ttl { font-size: 18px; font-weight: bold; color: var(--teal-deep); margin-bottom: 10px; }
+.guarantee-box .g-body { font-size: 15px; color: var(--text-dark); line-height: 2; }
+.guarantee-box .g-body strong { color: var(--teal-deep); }
+
+/* 三択 */
+.road-1, .road-2 {
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.85;
+  background: #f3f4f6;
+  border-left: 4px solid #d1d5db;
+  color: var(--text-mid);
+}
+.road-3 {
+  padding: 18px 18px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.85;
+  background: var(--bg-pale);
+  border-left: 4px solid var(--teal-dark);
+  color: var(--text-dark);
+  box-shadow: 0 2px 10px rgba(0,175,204,.1);
+}
+.road-3 strong { color: var(--teal-deep); }
+
+/* CTA帯 */
+.cta-band {
+  background: linear-gradient(135deg, #006a7e, var(--teal-dark));
+  padding: 32px 24px;
+}
+.cta-band p { font-size: 15px; color: rgba(255,255,255,.88); margin-bottom: 12px; text-align: center; }
+
+/* 区切り */
+.divider-arrow { text-align: center; font-size: 28px; padding: 12px 0; color: var(--teal-mid); }
+.open-info {
+  background: var(--bg-pale);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 13px;
+  color: var(--text-mid);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ヒーロー直下CTAバー */
+.hero-cta-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+.hero-cta-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cta-balloon {
+  display: inline-block;
+  border: 2px solid #06c755;
+  color: #06c755;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 12px;
+  position: relative;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+.cta-balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 4px 0;
+  border-style: solid;
+  border-color: #06c755 transparent transparent;
+}
+.cta-balloon-tel {
+  border-color: #f97316;
+  color: #f97316;
+}
+.cta-balloon-tel::after {
+  border-color: #f97316 transparent transparent;
+}
+.cta-bar-btn-line {
+  width: 100%;
+  background: linear-gradient(180deg, #06c755, #04a740);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 8px 12px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(6,199,85,.45);
+  font-family: inherit;
+  transition: opacity .2s;
+}
+.cta-bar-btn-line:hover { opacity: .9; }
+.cta-bar-btn-tel {
+  width: 100%;
+  background: linear-gradient(180deg, #f97316, #e05000);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 8px 12px;
+  font-size: 15px;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(249,115,22,.45);
+  transition: opacity .2s;
+}
+.cta-bar-btn-tel:hover { opacity: .9; }
+.cta-bar-sub {
+  background: #fff;
+  color: #333;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 14px;
+  display: block;
+}
+@media (min-width: 1024px) {
+  .hero-cta-bar {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 20px 28px;
+    gap: 20px;
+  }
+  .cta-balloon { font-size: 13px; }
+  .cta-bar-btn-line, .cta-bar-btn-tel { font-size: 18px; border-radius: 14px; padding: 16px 12px 14px; }
+  .cta-bar-sub { font-size: 12px; padding: 4px 18px; }
+}
+
+/* フッター */
+.lp-footer { background: var(--teal-deep); padding: 28px 24px; text-align: center; font-size: 13px; color: rgba(255,255,255,.78); }
+.lp-footer a { color: rgba(255,255,255,.88); text-decoration: none; margin: 0 8px; }
+.lp-footer a:hover { color: #fff; }
+
+/* テキスト */
+.teal { color: var(--teal-dark); }
+.red  { color: var(--red); }
+strong { font-weight: bold; }
+
+/* ━━━━━━━━━━━━━━━━━━
+   フローティングCTA
+━━━━━━━━━━━━━━━━━━ */
+.float-cta {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, calc(100vw - 32px));
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.float-cta.show { opacity: 1; pointer-events: auto; }
+.float-cta a {
+  display: block;
+  background: linear-gradient(135deg, #04a740, #06c755);
+  color: #fff;
+  text-align: center;
+  padding: 16px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(6,199,85,.5);
+  animation: floatBtn 2.5s ease-in-out infinite;
+  transition: box-shadow .2s;
+}
+.float-cta a:hover { box-shadow: 0 10px 32px rgba(6,199,85,.6); }
+
+/* ━━━━━━━━━━━━━━━━━━
+   ヒーロー NEW
+━━━━━━━━━━━━━━━━━━ */
+.sec-hero { background: #f0f8fb; padding: 0; overflow: hidden; }
+
+/* 症状タグ行 */
+.hero-tags {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--teal-deep);
+  flex-wrap: wrap;
+}
+.hero-tag {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.35);
+  white-space: nowrap;
+}
+
+/* メイン段 */
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  min-height: auto;
+}
+.hero-photo-area {
+  width: 100%;
+  background: #cce9f0;
+  overflow: hidden;
+  line-height: 0;
+}
+.hero-photo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* テキスト側 */
+.hero-content {
+  flex: 1;
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fff;
+}
+.hero-subcopy-box {
+  background: var(--teal-deep);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 6px;
+  line-height: 1.6;
+  display: inline-block;
+}
+.hero-methods {
+  list-style: none;
+  padding: 0; margin: 0;
+  font-size: 12px;
+  color: var(--text-dark);
+  font-weight: bold;
+  line-height: 1.9;
+}
+.hero-methods li::before { content: '・'; color: var(--teal-mid); }
+.hero-headline {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin: 0;
+}
+.hero-headline .hl-word {
+  color: var(--teal-deep);
+  font-size: 24px;
+}
+.hero-catch-red {
+  font-size: 26px;
+  color: var(--red);
+  font-weight: 900;
+  display: block;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* バッジ行 */
+.hero-badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #e0eff5;
+  background: #fff8f0;
+}
+.hero-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  text-align: center;
+  border-right: 1px solid #e0eff5;
+  gap: 3px;
+}
+.hero-badge:last-child { border-right: none; }
+.badge-crown { font-size: 18px; }
+.badge-txt {
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* CTA行 */
+.hero-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 12px 16px;
+  background: #f0f8fb;
+}
+.hero-cta-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cta-col-label { font-size: 10px; color: var(--text-mid); font-weight: bold; }
+.hero-btn-line {
+  width: 100%;
+  background: linear-gradient(135deg, #04a740, #06c755);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 8px 8px;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.3;
+  box-shadow: 0 4px 14px rgba(6,199,85,.4);
+  transition: opacity .2s;
+}
+.hero-btn-line:hover { opacity: .9; }
+.hero-btn-line small { font-size: 10px; opacity: .85; font-weight: 400; }
+.hero-btn-tel {
+  width: 100%;
+  background: linear-gradient(135deg, #f97316, #ea6c00);
+  color: #fff;
+  border-radius: 8px;
+  padding: 11px 8px 8px;
+  font-size: 14px;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  line-height: 1.3;
+  box-shadow: 0 4px 14px rgba(249,115,22,.4);
+  transition: opacity .2s;
+}
+.hero-btn-tel:hover { opacity: .9; }
+.hero-btn-tel small { font-size: 10px; opacity: .85; font-weight: 400; }
+
+/* メカニズム図 */
+.mechanism-visual {
+  background: linear-gradient(135deg, var(--bg-pale), var(--bg-light));
+  border-radius: 10px;
+  padding: 28px 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.mech-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.mech-side {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 14px 10px;
+  box-shadow: 0 2px 8px rgba(0,175,204,.1);
+}
+.mech-side.bad { border-top: 3px solid var(--red); }
+.mech-side.good { border-top: 3px solid var(--teal-dark); }
+.mech-label { font-size: 10px; font-weight: bold; margin-bottom: 8px; }
+.mech-side.bad .mech-label { color: var(--red); }
+.mech-side.good .mech-label { color: var(--teal-dark); }
+.mech-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
+.mech-bar { height: 8px; border-radius: 4px; transition: width .8s ease; }
+.mech-arr { font-size: 20px; color: var(--teal-mid); }
+.mech-caption { font-size: 11px; color: var(--text-mid); }
+
+/* プロフィール */
+.therapist-visual {
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.therapist-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.therapist-visual .t-icon {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 4px 16px rgba(0,175,204,.25);
+}
+.therapist-visual p { font-size: 12px; color: var(--text-light); }
+.therapist-visual strong { font-size: 13px; color: var(--teal-deep); }
+
+/* マップ */
+.map-visual {
+  height: 190px;
+  background: #e8f4f8;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--teal-light);
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.map-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,175,204,.06) 40px, rgba(0,175,204,.06) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,175,204,.06) 40px, rgba(0,175,204,.06) 41px);
+}
+.map-visual .map-pin {
+  font-size: 40px;
+  position: relative;
+  z-index: 1;
+}
+.map-visual p { font-size: 12px; color: var(--text-light); position: relative; z-index: 1; }
+
+/* 施設写真プレースホルダー */
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.photo-placeholder {
+  height: 80px;
+  background: linear-gradient(135deg, var(--bg-pale), var(--bg-light));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  border: 1.5px dashed var(--teal-light);
+  font-size: 20px;
+}
+.photo-placeholder span { font-size: 10px; color: var(--text-light); }
+
+/* ━━ リップルエフェクト ━━ */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  transform: scale(0);
+  animation: ripple .6s linear;
+  pointer-events: none;
+}
+
+/* ━━ プログレスバー ━━ */
+.progress-bar-wrap {
+  background: #e5e7eb;
+  border-radius: 4px;
+  height: 6px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 4px;
+  width: 0;
+  transition: width 1.2s ease;
+}
+
+/* ━━ CTA内の電話ボックス ━━ */
+.tel-box {
+  background: linear-gradient(135deg, #f97316, #ea6c00);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 10px;
+  box-shadow: 0 4px 14px rgba(249,115,22,.4);
+}
+.tel-box a { color: #fff; text-decoration: none; }
+
+/* ━━ LINE予約ステップ ━━ */
+.line-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+.line-step {
+  background: var(--white);
+  border: 2px solid var(--teal-light);
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.line-step-num {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .1em;
+  padding: 4px 16px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.line-step-icon { font-size: 44px; margin-bottom: 8px; line-height: 1; }
+.line-step-ttl { font-size: 20px; font-weight: 900; color: var(--teal-deep); margin-bottom: 10px; }
+.line-step-body { font-size: 14px; color: var(--text-mid); line-height: 1.9; text-align: left; }
+.line-step-body ul { margin: 10px 0 10px 6px; list-style: none; }
+.line-step-body ul li::before { content: '✔ '; color: var(--teal-mid); font-weight: bold; }
+.line-step-body li { margin-bottom: 4px; font-weight: bold; color: var(--text-dark); }
+.line-step-arrow { text-align: center; font-size: 28px; color: var(--teal-mid); line-height: 1; }
+
+/* ━━ Q&A ━━ */
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.faq-q {
+  width: 100%;
+  background: var(--white);
+  border: none;
+  padding: 16px 18px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--text-dark);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: inherit;
+  gap: 12px;
+  transition: background .2s;
+  line-height: 1.5;
+}
+.faq-q-text { flex: 1; }
+.faq-q-icon {
+  font-size: 22px;
+  color: var(--teal-mid);
+  font-weight: 400;
+  transition: transform .3s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.faq-q.open .faq-q-icon { transform: rotate(45deg); }
+.faq-q:hover { background: var(--bg-pale); }
+.faq-a {
+  background: var(--bg-pale);
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.9;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding .3s ease;
+  padding: 0 18px;
+}
+.faq-a.open { max-height: 500px; padding: 14px 18px 18px; }
+
+/* ━━ セクション区切りデコ ━━ */
+.wave-top {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.wave-top svg { display: block; width: 100%; }
+
+/* ━━ モーダルオーバーレイ ━━ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 28px 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  animation: fadeInUp .3s ease;
+}
+.modal-box .m-close {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text-light);
+  line-height: 1;
+  margin-top: -4px;
+}
+.modal-box h3 { font-size: 18px; font-weight: 900; color: var(--text-dark); margin: 16px 0 10px; clear: both; }
+.modal-box p { font-size: 13px; color: var(--text-mid); line-height: 1.8; margin-bottom: 16px; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   レスポンシブ対応
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── タブレット (768px〜) ── */
+@media (min-width: 768px) {
+  .lp {
+    max-width: 780px;
+  }
+  .sec {
+    padding: 60px 48px;
+  }
+  .ttl-main {
+    font-size: 28px;
+  }
+  h1 {
+    font-size: 34px !important;
+  }
+  .lp-logo { font-size: 20px; }
+  .lp-header { padding: 14px 32px; }
+  .cta-band { padding: 40px 48px; }
+  .trust-bar { padding: 16px 32px; gap: 16px; }
+  .trust-item { font-size: 12px; }
+  .voice-card { margin-bottom: 0; }
+  .float-cta {
+    width: min(480px, calc(100vw - 32px));
+  }
+}
+
+/* ── デスクトップ (1024px〜) ── */
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px;
+    background: var(--white);
+  }
+  .lp {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .lp-header {
+    padding: 0 40px;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    border-radius: 0;
+  }
+  .lp-header.scrolled {
+    border-radius: 0;
+  }
+  .lp-footer {
+    border-radius: 0;
+  }
+  .lp-logo { font-size: 20px; }
+
+  /* PC: ナビ表示、スマホCTA非表示 */
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .header-sp-cta {
+    display: none;
+  }
+
+  /* ナビリンク */
+  .header-nav a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: color .2s, background .2s;
+  }
+  .header-nav a:hover {
+    color: #fff;
+    background: rgba(255,255,255,.12);
+  }
+  .header-nav a.active {
+    color: var(--teal-light);
+  }
+
+  /* ナビ右端：電話＋LINEまとめ */
+  .nav-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 12px;
+    border-left: 1px solid rgba(255,255,255,.2);
+    padding-left: 14px;
+  }
+  .nav-tel-link {
+    background: linear-gradient(135deg, #f97316, #ea6c00);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    padding: 8px 14px;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(249,115,22,.4);
+    transition: opacity .2s;
+  }
+  .nav-tel-link:hover { opacity: .85; }
+
+  /* ナビ内CTAボタン */
+  .nav-cta-btn {
+    background: linear-gradient(135deg, #04a740, #06c755);
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-left: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(6,199,85,.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(6,199,85,.5);
+  }
+
+  /* セクション */
+  .sec {
+    padding: 72px max(60px, calc((100% - 900px) / 2));
+  }
+  .ttl-main {
+    font-size: 32px;
+    margin-bottom: 28px;
+  }
+  .ttl-en {
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+  .ttl-sub {
+    font-size: 15px;
+  }
+
+  /* ファーストビュー PC */
+  .hero-tags { padding: 14px 40px; gap: 12px; }
+  .hero-tag { font-size: 14px; padding: 6px 20px; }
+  .hero-main { flex-direction: row; min-height: 340px; }
+  .hero-photo-area { width: 100%; }
+  .hero-photo-img { width: 100%; height: auto; }
+  .hero-content { padding: 32px 40px; gap: 14px; }
+  .hero-subcopy-box { font-size: 16px; padding: 10px 18px; }
+  .hero-methods { font-size: 15px; }
+  .hero-headline { font-size: 28px; }
+  .hero-headline .hl-word { font-size: 34px; }
+  .hero-catch-red { font-size: 40px; }
+  .hero-badges { padding: 4px 0; }
+  .hero-badge { padding: 16px 10px; }
+  .badge-crown { font-size: 24px; }
+  .badge-txt { font-size: 13px; }
+  .hero-cta-row { padding: 20px 40px 24px; gap: 20px; max-width: 700px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+  .cta-col-label { font-size: 12px; }
+  .hero-btn-line, .hero-btn-tel { font-size: 18px; padding: 14px 16px 10px; border-radius: 10px; }
+  .hero-btn-line small, .hero-btn-tel small { font-size: 12px; }
+
+  /* LINE予約ステップ PC横並び */
+  .line-steps { flex-direction: row; align-items: flex-start; gap: 20px; }
+  .line-step { flex: 1; }
+  .line-step-arrow { padding-top: 100px; font-size: 36px; }
+  .faq-q { font-size: 16px; padding: 18px 24px; }
+  .faq-a { font-size: 15px; padding: 0 24px; }
+  .faq-a.open { padding: 16px 24px 20px; }
+
+  /* チェックリスト：2カラム */
+  .check-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  .check-list li {
+    font-size: 15px;
+  }
+
+  /* 特徴：1カラム（スマホと同じ縦並び） */
+  .features-grid {
+    display: block;
+  }
+  .features-grid .feature-item {
+    margin-bottom: 14px;
+  }
+
+  /* 口コミ：2カラム（3枚目はフル幅） */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .voice-card-banner { font-size: 16px; }
+  .voice-card-sub { font-size: 14px; }
+  .voice-card-photo { aspect-ratio: 1 / 1; }
+  .voice-card-text { font-size: 13px; }
+
+  /* 統計：4カラム */
+  .stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* ステップ：2カラム */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+
+  /* EVIDENCE セクション見出しを特大に */
+  .sec-teal-bg .ttl-main { font-size: 44px !important; }
+  .sec-teal-bg .ttl-main span { font-size: 56px !important; }
+
+  /* ━━ タイポグラフィ（PC） ━━ */
+
+  /* セクション内の段落・本文を一括スケールアップ */
+  .sec p,
+  .card p,
+  .card-teal p,
+  .guarantee-box .g-body,
+  .alert-box .sub,
+  .road-1, .road-2, .road-3 {
+    font-size: 15px !important;
+    line-height: 1.95;
+  }
+
+  /* 見出し系 */
+  .ttl-en          { font-size: 12px; letter-spacing: .28em; }
+  .ttl-sub          { font-size: 16px; }
+  .feature-ttl      { font-size: 18px; }
+  .feature-num      { font-size: 12px; }
+  .feature-sub      { font-size: 15px; line-height: 1.9; }
+  .voice-card-banner { font-size: 18px; }
+  .voice-card-text   { font-size: 14px; line-height: 1.95; }
+  .step-body        { font-size: 15px; }
+  .step-body strong { font-size: 16px; }
+
+  /* バッジ・ラベル */
+  .badge, .badge-outline { font-size: 12px; padding: 6px 16px; }
+  .badge-red        { font-size: 12px; padding: 6px 16px; }
+  .trust-item       { font-size: 13px; gap: 7px; }
+
+  /* データ・根拠 */
+  .evidence-box     { font-size: 13px; line-height: 1.9; }
+  .evidence-box .ev-title  { font-size: 12px; }
+  .evidence-box .ev-source { font-size: 11px; }
+  .stat-label       { font-size: 13px; }
+  .stat-source      { font-size: 10px; }
+  .stat-num         { font-size: 32px; }
+  .stat-badge       { font-size: 11px; }
+
+  /* 警告ボックス */
+  .alert-box p      { font-size: 26px !important; }
+  .alert-box p .red { font-size: 32px !important; }
+  .alert-box .sub   { font-size: 15px !important; }
+
+  /* 料金 */
+  .price-main       { font-size: 60px; }
+  .price-note       { font-size: 13px; line-height: 1.9; }
+  .price-original   { font-size: 14px; }
+
+  /* CTA帯 */
+  .cta-band p       { font-size: 15px !important; }
+  .open-info        { font-size: 13px; }
+
+  /* チェック・バツリスト */
+  .check-list li, .x-list li { font-size: 15px; }
+
+  /* フッター */
+  .lp-footer        { font-size: 13px; }
+
+  /* CTA帯 */
+  .cta-band { padding: 48px 60px; }
+  .cta-band-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* フッター */
+  .lp-footer { padding: 36px 60px; font-size: 12px; }
+
+  /* フローティングCTA：PC では非表示 */
+  .float-cta {
+    display: none !important;
+  }
+
+  /* 三択 */
+  .roads-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .roads-grid .road-1,
+  .roads-grid .road-2,
+  .roads-grid .road-3 {
+    margin-bottom: 0;
+    height: 100%;
+  }
+
+  /* プロフィール：横並び */
+  .therapist-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .therapist-visual {
+    height: 260px;
+    margin-bottom: 0;
+  }
+
+  /* アクセス：横並び */
+  .access-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .map-visual {
+    height: 260px;
+    margin-bottom: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- フローティングCTA -->
+<div class="float-cta" id="floatCta">
+  <a href="#cta-main" class="ripple-container" onclick="addRipple(event, this)">
+    ▶ LINEで無料相談・今すぐ予約
+  </a>
+</div>
+
+<!-- モーダル -->
+<div class="modal-overlay" id="lineModal">
+  <div class="modal-box">
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <div style="font-size:48px; margin-bottom:4px;">💬</div>
+    <h3>LINEで無料相談</h3>
+    <p>QRコードを読み取るか、下のボタンからLINEを開いてください。<br>24時間受付中・返信は営業時間内に行います。</p>
+    <div style="background:var(--bg-pale); border-radius:10px; padding:20px; margin-bottom:14px;">
+      <div style="width:80px; height:80px; background:#e5e7eb; border-radius:8px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:28px;">📱</div>
+      <div style="font-size:11px; color:var(--text-light);">QRコードはここに配置</div>
+    </div>
+    <a href="#" class="btn-line" style="display:block; text-decoration:none; border-radius:8px; padding:14px;">LINE で開く</a>
+    <button class="btn-outline" onclick="closeModal()" style="width:100%; cursor:pointer; font-family:inherit;">閉じる</button>
+  </div>
+</div>
+
+<!-- 免責事項モーダル -->
+<div class="modal-overlay" id="disclaimerModal">
+  <div class="modal-box" style="max-width:600px; max-height:80vh; overflow-y:auto;">
+    <button class="m-close" onclick="closeDisclaimer()">✕</button>
+    <h3 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:16px 0 14px; border-bottom:2px solid var(--teal-light); padding-bottom:10px;">免責事項</h3>
+    <div style="font-size:13px; color:var(--text-mid); line-height:1.9;">
+      <p style="margin-bottom:14px;">整体院MOROTE（以下「当院」）のランディングページ（以下「本サイト」）をご利用いただく前に、以下の免責事項をよくお読みください。本サイトをご利用になった時点で、以下の内容に同意されたものとみなします。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 施術効果について</p>
+      <p style="margin-bottom:14px;">本サイトに掲載されているお客様の声・体験談は個人の感想であり、すべての方に同様の効果を保証するものではありません。施術の効果には個人差があります。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 医療行為との区別</p>
+      <p style="margin-bottom:14px;">当院が提供する施術は、医師による診察・診断・治療行為ではありません。疾病の診断・治療・予防を目的とするものではなく、医療機関への受診に代わるものでもありません。症状が重い場合や、医療的な判断が必要な場合は、必ず医師にご相談ください。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 掲載情報について</p>
+      <p style="margin-bottom:14px;">本サイトに掲載されている情報は、作成時点のものです。料金・営業時間・サービス内容等は予告なく変更される場合があります。最新情報はお電話またはLINEにてご確認ください。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 外部リンクについて</p>
+      <p style="margin-bottom:14px;">本サイトから外部サイトへのリンクが含まれる場合がありますが、当院はリンク先のコンテンツについて責任を負いません。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 損害について</p>
+      <p style="margin-bottom:14px;">本サイトの利用によって生じた損害・損失について、当院は一切の責任を負いかねます。</p>
+      <p style="font-size:11px; color:var(--text-light); margin-top:10px;">制定日：2024年1月1日　整体院MOROTE</p>
+    </div>
+    <button class="btn-outline" onclick="closeDisclaimer()" style="width:100%; cursor:pointer; font-family:inherit; margin-top:16px;">閉じる</button>
+  </div>
+</div>
+
+<!-- プライバシーポリシーモーダル -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal-box" style="max-width:600px; max-height:80vh; overflow-y:auto;">
+    <button class="m-close" onclick="closePrivacy()">✕</button>
+    <h3 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:16px 0 14px; border-bottom:2px solid var(--teal-light); padding-bottom:10px;">プライバシーポリシー</h3>
+    <div style="font-size:13px; color:var(--text-mid); line-height:1.9;">
+      <p style="margin-bottom:14px;">整体院MOROTE（以下「当院」）は、お客様の個人情報の保護を重要な責務と認識し、以下の方針に基づき適切に取り扱います。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 個人情報の収集</p>
+      <p style="margin-bottom:14px;">当院では、ご予約・お問い合わせ・施術に際して、お名前・電話番号・メールアドレス・ご症状等の個人情報をお預かりする場合があります。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 利用目的</p>
+      <p style="margin-bottom:4px;">収集した個人情報は、以下の目的に限り利用します。</p>
+      <ul style="list-style:none; padding:0 0 14px 0;">
+        <li style="padding:3px 0 3px 12px;">・ 予約の確認・変更・キャンセルのご連絡</li>
+        <li style="padding:3px 0 3px 12px;">・ 施術に関するご案内・アフターフォロー</li>
+        <li style="padding:3px 0 3px 12px;">・ 当院からのお知らせ・キャンペーン情報のご案内（ご同意いただいた場合）</li>
+        <li style="padding:3px 0 3px 12px;">・ 統計データの作成（個人を特定しない形式）</li>
+      </ul>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 第三者への提供</p>
+      <p style="margin-bottom:14px;">当院は、以下の場合を除き、お客様の個人情報を第三者に提供・開示・販売しません。<br>・ お客様ご本人の同意がある場合<br>・ 法令に基づく開示が必要な場合</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 個人情報の管理</p>
+      <p style="margin-bottom:14px;">収集した個人情報は、不正アクセス・紛失・改ざん・漏洩を防ぐため、適切な安全管理措置を講じます。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ 開示・訂正・削除のご要望</p>
+      <p style="margin-bottom:14px;">ご自身の個人情報について、開示・訂正・削除を希望される場合は、下記までご連絡ください。<br>TEL：080-7621-1433（営業時間内）</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ Cookieについて</p>
+      <p style="margin-bottom:14px;">本サイトではCookieを使用する場合があります。ブラウザの設定によりCookieを無効にすることができますが、一部機能が利用できなくなる場合があります。</p>
+      <p style="font-weight:bold; color:var(--text-dark); margin-bottom:4px;">■ プライバシーポリシーの変更</p>
+      <p style="margin-bottom:14px;">本ポリシーは、法令の改正やサービス内容の変更に伴い、予告なく改定される場合があります。最新の内容は本サイトにてご確認ください。</p>
+      <p style="font-size:11px; color:var(--text-light); margin-top:10px;">制定日：2024年1月1日<br>整体院MOROTE<br>〒335-0014 埼玉県戸田市喜沢南1-4-51 滝沢マンション1階<br>TEL：080-7621-1433</p>
+    </div>
+    <button class="btn-outline" onclick="closePrivacy()" style="width:100%; cursor:pointer; font-family:inherit; margin-top:16px;">閉じる</button>
+  </div>
+</div>
+
+<div class="lp">
+
+<!-- ① ヘッダー -->
+<div class="lp-header" id="lpHeader">
+  <!-- ロゴ（共通） -->
+  <div class="header-logo">
+    <div class="lp-logo">整体院 <span>MOROTE</span></div>
+    <div class="lp-logo-sub">戸田市唯一｜慢性腰痛専門</div>
+  </div>
+
+  <!-- PC用ナビゲーション -->
+  <nav class="header-nav" aria-label="メインナビゲーション">
+    <a href="#top">TOP</a>
+    <a href="#features">当院の特徴</a>
+    <a href="#voice">患者の声</a>
+    <a href="#flow">施術の流れ</a>
+    <a href="#price">料金</a>
+    <a href="#access">アクセス</a>
+    <div class="nav-contact">
+      <a href="tel:08076211433" class="nav-tel-link">📞 080-7621-1433</a>
+      <a href="https://lin.ee/Yty413q" target="_blank" class="nav-cta-btn ripple-container">▶ LINEで予約</a>
+    </div>
+  </nav>
+
+  <!-- スマホ用CTA -->
+  <div class="header-sp-cta">
+    <a href="tel:08076211433" class="sp-tel-btn">📞 電話する</a>
+    <a href="https://lin.ee/Yty413q" target="_blank" class="sp-line-btn ripple-container">LINE予約</a>
+  </div>
+</div>
+
+<!-- ② ファーストビュー -->
+<div class="sec-hero" id="top">
+
+  <!-- ヒーロー画像（PC用/SP用 レスポンシブ切り替え） -->
+  <div class="hero-photo-area">
+    <picture>
+      <source media="(min-width: 768px)" srcset="images/hero_pc.png">
+      <img src="images/hero_sp.png" alt="整体院MOROTE 女性整体師" class="hero-photo-img">
+    </picture>
+  </div>
+
+</div>
+
+<!-- ヒーロー直下CTA -->
+<div class="hero-cta-bar">
+  <div class="hero-cta-bar-col">
+    <div class="cta-balloon">友達登録してメッセージ！</div>
+    <a href="https://lin.ee/Yty413q" target="_blank" class="cta-bar-btn-line ripple-container">
+      LINE で予約する
+      <span class="cta-bar-sub">24時間受付中</span>
+    </a>
+  </div>
+  <div class="hero-cta-bar-col">
+    <div class="cta-balloon cta-balloon-tel">まずはお気軽にご相談を！</div>
+    <a href="tel:08076211433" class="cta-bar-btn-tel">
+      📞 電話で予約する
+      <span class="cta-bar-sub">TEL：080-7621-1433</span>
+    </a>
+  </div>
+</div>
+
+<!-- ③ 共感セクション -->
+<div class="sec sec-white">
+
+  <span class="ttl-en reveal">PAIN POINT</span>
+  <h2 class="ttl-main reveal">こんな経験、<br>ありませんか？</h2>
+
+  <ul class="check-list reveal">
+    <li>整骨院や整体に行くと<strong>その日は楽になるが、すぐ元に戻る</strong></li>
+    <li>病院でレントゲン・MRIを撮っても<strong>「異常なし」と言われた</strong></li>
+    <li>何年も腰痛と付き合っているが<strong>一向に改善しない</strong></li>
+    <li><strong>朝、起き上がるのがつらい</strong>。布団から出るのに時間がかかる</li>
+    <li>湿布・痛み止め・コルセットが<strong>手放せない生活</strong>になっている</li>
+    <li>男性施術者に身体を触られることへの<strong>抵抗・恥ずかしさ</strong>がある</li>
+    <li>腰が痛くて<strong>旅行・趣味・孫との時間</strong>を諦めてしまった</li>
+  </ul>
+
+  <div style="background:var(--bg-pale); border:1.5px solid var(--teal-light); border-radius:10px; padding:16px; text-align:center; margin-top:22px;" class="reveal">
+    <p style="font-size:16px; font-weight:bold; color:var(--teal-deep); line-height:1.7;">
+      一つでも当てはまるなら、<br>その腰痛はまだ改善できます。
+    </p>
+  </div>
+
+</div>
+
+<!-- ④ 問題提起 -->
+<div class="sec sec-pale">
+
+  <span class="ttl-en reveal">WHY NOT IMPROVE</span>
+  <h2 class="ttl-main reveal">なかなか<span class="red">改善しない</span>のは<br>なぜでしょうか？</h2>
+
+  <p style="font-size:15px; color:var(--text-mid); margin-bottom:18px; text-align:center;" class="reveal">
+    こんな方法を試していませんか？
+  </p>
+
+  <div class="card reveal">
+    <ul class="x-list">
+      <li>湿布・痛み止めで痛みを誤魔化している</li>
+      <li>整骨院に「何となく」通い続けている</li>
+      <li>コルセットをつけて腰を守っている</li>
+      <li>マッサージで筋肉をほぐしている</li>
+      <li>病院の注射を繰り返している</li>
+    </ul>
+  </div>
+
+  <div class="divider-arrow reveal">↓</div>
+
+  <div class="alert-box reveal">
+    <p>残念ながら、これらは全て<br><span class="red">根本的な解決策にはなりません</span></p>
+    <div class="sub">これらは「対処療法」であり、<strong>痛みを一時的に紛らわすことが目的</strong>です。<br>痛みの原因そのものへのアプローチにはなっていません。</div>
+  </div>
+
+  <div class="evidence-box reveal">
+    <span class="ev-title">📋 医学的根拠（日本整形外科学会）</span>
+    腰痛患者の約<strong>85%</strong>は、画像検査（レントゲン・MRI）では<strong>原因が特定できない「非特異的腰痛」</strong>とされています。また、慢性腰痛患者の<strong>65%</strong>が<strong>1年後も痛みが残存</strong>するデータがあります。
+    <span class="ev-source">出典：腰痛診療ガイドライン2019 改訂第2版 ／ 日本整形外科学会・日本腰痛学会 監修</span>
+  </div>
+
+  <div class="divider-arrow reveal">↓</div>
+
+  <div style="text-align:center; padding:28px 20px; background:var(--white); border-radius:12px; border:2px solid var(--teal-light);" class="reveal">
+    <p style="font-size:26px; font-weight:bold; color:var(--text-dark); line-height:1.6;">
+      だから整体院MOROTEは<br>
+      <span class="teal" style="font-size:32px;">「慢性腰痛だけ」</span>に絞りました。
+    </p>
+  </div>
+
+</div>
+
+<!-- ⑤ 改善メカニズム -->
+<div class="sec sec-white">
+
+  <span class="ttl-en reveal">MECHANISM</span>
+  <h2 class="ttl-main reveal">なぜ<span class="teal">重症の腰痛</span>でも<br>根本改善できるのか？</h2>
+
+  <!-- 緩める × 鍛える メインビジュアル -->
+  <div class="reveal" style="text-align:center; margin-bottom:28px;">
+    <div style="font-size:56px; font-weight:900; color:var(--teal-deep); letter-spacing:.05em; line-height:1.2;">
+      緩める <span style="color:var(--red);">×</span> 鍛える
+    </div>
+  </div>
+
+  <div class="feature-item reveal" style="border-left-color:var(--teal-mid);">
+    <div class="feature-num" style="color:var(--teal-mid);">STEP 01　緩める</div>
+    <div class="feature-ttl">筋膜リリース</div>
+    <div class="feature-sub">硬くなった筋肉・筋膜を徒手で丁寧に緩めます。腰への余分な負担を取り除き、身体の歪みを整えます。</div>
+
+  </div>
+
+  <div class="feature-item reveal">
+    <div class="feature-num">STEP 02　鍛える</div>
+    <div class="feature-ttl">運動療法</div>
+    <div class="feature-sub">サボっている筋肉を活性化し、正しい身体のバランスを取り戻します。再発しない身体を根本からつくります。</div>
+
+    <div class="evidence-box" style="margin-top:12px;">
+      <span class="ev-title">📋 日本整形外科学会 公式見解</span>
+      「慢性腰痛に対する運動療法は、コルセット・注射・湿布・手術と比較して最も効果的。<strong>推奨度1（最高位・強く推奨）</strong>」
+      <span class="ev-source">出典：腰痛診療ガイドライン2019 改訂第2版 ／ 日本整形外科学会・日本腰痛学会 監修</span>
+    </div>
+  </div>
+
+  <div style="background:var(--teal-dark); border-radius:12px; padding:20px; text-align:center; margin-top:8px;" class="reveal">
+    <p style="font-size:14px; color:rgba(255,255,255,.85); margin-bottom:6px;">この「緩める × 鍛える」根本改善アプローチを行っているのが</p>
+    <p style="font-size:22px; font-weight:900; color:#fff;">整体院 MOROTE</p>
+    <p style="font-size:13px; color:rgba(255,255,255,.85); margin-top:4px;">戸田市唯一・慢性腰痛専門</p>
+  </div>
+
+</div>
+
+<!-- CTA帯① -->
+<div class="cta-band">
+  <p>重症の方ほど効果を実感していただいています。まずはご相談ください。</p>
+  <button class="btn-cta ripple-container" onclick="window.open('https://lin.ee/Yty413q','_blank')" style="border:none; width:100%; font-family:inherit; cursor:pointer;">▶ LINEで無料相談・予約する</button>
+  <div class="tel-box"><a href="tel:08076211433">📞 080-7621-1433</a></div>
+  <div style="text-align:center; font-size:13px; color:rgba(255,255,255,.8); margin-top:8px;">受付：10:00〜21:00　定休：水曜・不定休</div>
+</div>
+
+<!-- ⑥ 患者の声 --><div id="voice" style="position:relative; top:-70px;"></div>
+<div class="sec sec-pale">
+
+  <span class="ttl-en reveal">PATIENT VOICE</span>
+  <h2 class="ttl-main reveal">「こんなことなら<br><span class="teal">もっと早く来ればよかった！</span>」</h2>
+  <p class="ttl-sub reveal">MOROTEで改善された方がよくおっしゃる言葉です</p>
+
+  <div class="reviews-grid">
+
+    <!-- 声① -->
+    <div class="voice-card reveal">
+      <div class="voice-card-banner">
+        MOROTEさんに来てから<br>身体への意識が変わりました
+      </div>
+      <div class="voice-card-body">
+<div class="voice-card-photo" style="padding:0; background:none; border:none;">
+          <img src="images/voice_1.jpg" alt="患者様の声" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+                <div class="voice-card-star">★★★★★</div>
+        <div class="voice-card-text">MOROTEさんに来てから、自分自身の身体の状態について色々考えるようになりました。日頃の生活でも、今まで使っていなかった筋肉を意識するように。腰痛を改善し、転ばない身体作りに励みたいと、日々思っています。</div>
+        <div class="voice-card-disclaimer">※個人の感想です。成果を保証するものではありません。</div>
+      </div>
+    </div>
+
+    <!-- 声② 中央：文章そのまま・写真あり -->
+    <div class="voice-card reveal">
+      <div class="voice-card-banner">
+        女性の先生だから安心！<br>数ヶ月でほぼ気にならなくなりました
+      </div>
+      <div class="voice-card-body">
+        <div class="voice-card-photo" style="padding:0; background:none; border:none;">
+          <img src="images/voice_2.jpg" alt="患者様の声" style="width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.4); transform-origin:center 30%;">
+        </div>
+        <div class="voice-card-star">★★★★★</div>
+        <div class="voice-card-text">ずっと男性施術者への抵抗があって整体に行くのをためらっていました。女性の先生なので最初から安心して施術を受けられました。数ヶ月でほぼ気にならなくなり、日常生活が楽になりました。</div>
+        <div class="voice-card-disclaimer">※個人の感想です。成果を保証するものではありません。</div>
+      </div>
+    </div>
+
+    <!-- 声③ -->
+    <div class="voice-card reveal">
+      <div class="voice-card-banner">
+        20年来の腰痛と<br>真剣に向き合っています
+      </div>
+      <div class="voice-card-body">
+<div class="voice-card-photo" style="padding:0; background:none; border:none;">
+          <img src="images/voice_3.jpg" alt="患者様の声" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+                <div class="voice-card-star">★★★★★</div>
+        <div class="voice-card-text">20年近く腰で悩んでいましたが、今回近くのMOROTEさんを知り、おまかせしております。一生けんめい手当てをしてくださるので、最後までがんばります。</div>
+        <div class="voice-card-disclaimer">※個人の感想です。成果を保証するものではありません。</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ⑦ 5つの特徴 --><div id="features" style="position:relative; top:-70px;"></div>
+<div class="sec sec-white">
+
+  <span class="ttl-en reveal">5 FEATURES</span>
+  <h2 class="ttl-main reveal">結果にこだわる<br><span class="teal">5つの特徴</span></h2>
+
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <div class="feature-num">特徴 01</div>
+      <div class="feature-ttl">戸田市唯一・慢性腰痛専門</div>
+      <div class="feature-body-row">
+        <div class="feature-sub">「慢性腰痛だけ」に絞っているからこそ症例数・知識・技術が集中します。何でもやる総合院では出せない専門性で、確実な結果を追求します。</div>
+        <img src="images/treatment_1.jpg" alt="施術風景" class="feature-photo">
+      </div>
+    </div>
+
+    <div class="feature-item reveal">
+      <div class="feature-num">特徴 02</div>
+      <div class="feature-ttl">女性整体師がマンツーマンで担当</div>
+      <div class="feature-body-row">
+        <div class="feature-sub">毎回同じ女性整体師が担当するため、身体の変化を一貫して追えます。「男性には触られたくない」という方も安心してお越しください。</div>
+        <img src="images/treatment_2.jpg" alt="女性整体師による施術" class="feature-photo">
+      </div>
+    </div>
+
+    <div class="feature-item reveal">
+      <div class="feature-num">特徴 03</div>
+      <div class="feature-ttl">日本整形外科学会推奨の運動療法ベース</div>
+      <div class="feature-body-row">
+        <div class="feature-sub">日本整形外科学会ガイドラインで推奨度1（最高位）に位置づけられた運動療法を軸に施術を構成しています。
+          <div class="evidence-box" style="margin-top:10px; font-size:11px;">
+            <span class="ev-title" style="font-size:10px;">📋 腰痛診療ガイドライン2019（日本整形外科学会）</span>
+            「慢性腰痛に対する運動療法は<strong>推奨度1（強く推奨）</strong>。コルセット・注射・湿布より効果的」
+            <span class="ev-source">出典：腰痛診療ガイドライン2019 改訂第2版 / 日本整形外科学会・日本腰痛学会 監修</span>
+          </div>
+        </div>
+        <img src="images/treatment_3.jpg" alt="運動療法施術" class="feature-photo">
+      </div>
+    </div>
+
+    <div class="feature-item reveal">
+      <div class="feature-num">特徴 04</div>
+      <div class="feature-ttl">完全予約制・個室でのカウンセリング</div>
+      <div class="feature-body-row">
+        <div class="feature-sub">待ち時間ゼロ、個室での丁寧なカウンセリング。他の患者の目を気にせず、何でもお話しいただけます。初回は30分以上かけて原因を探ります。</div>
+        <img src="images/treatment_4.jpg" alt="カウンセリング風景" class="feature-photo">
+      </div>
+    </div>
+
+    <div class="feature-item reveal" style="grid-column: 1 / -1;">
+      <div class="feature-num">特徴 05</div>
+      <div class="feature-ttl">あなただけのセルフケア指導つき</div>
+      <div class="feature-body-row">
+        <div class="feature-sub">施術だけで終わりません。ご自宅でできる簡単なセルフケアをお伝えし、「生涯自分で身体をコントロールできる」状態を目指します。</div>
+        <img src="images/treatment_5.jpg" alt="セルフケア指導" class="feature-photo">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ⑧ 施術者プロフィール -->
+<div class="sec sec-teal-pale">
+
+  <span class="ttl-en reveal">THERAPIST</span>
+  <h2 class="ttl-main reveal">担当施術者の<br>ご紹介</h2>
+
+  <div class="therapist-layout">
+    <div class="therapist-visual reveal">
+      <img src="images/profile.png" alt="整体院MOROTE 院長・施術者" class="therapist-photo">
+    </div>
+
+    <div>
+      <div style="text-align:center; margin-bottom:18px;" class="reveal">
+        <div style="font-size:13px; color:var(--text-light); letter-spacing:.1em; margin-bottom:4px;">整体院MOROTE 院長</div>
+        <div style="font-size:24px; font-weight:900; color:var(--text-dark);">三塚 裕子</div>
+      </div>
+
+      <div class="card reveal">
+        <p style="font-size:15px; color:var(--text-mid); line-height:2;">
+          はじめまして。整体院MOROTE 院長の三塚裕子と申します。<br><br>
+          私自身、長年の腰痛に悩んだ経験があります。病院では「異常なし」と言われ、整骨院に通ってもすぐ元に戻る——そんな繰り返しをしていました。<br><br>
+          「これは対処療法であって根本解決ではない」と気づいたとき、<strong>「本当に腰痛を治せる施術を学ぼう」</strong>と決意しました。<br><br>
+          今は<span class="teal">「慢性腰痛だけ」</span>に絞って施術しています。専門性を集中させることが、患者様の確実な改善につながると信じているからです。<br><br>
+          <strong style="color:var(--teal-deep);">痛みによる寝たきり・生活の縮小——そうなる前に、一緒に身体を変えましょう。</strong>
+        </p>
+      </div>
+
+      <div class="card-teal reveal" style="padding:16px;">
+        <div style="font-size:14px; font-weight:bold; color:var(--text-dark); margin-bottom:10px;">保有資格</div>
+        <ul style="list-style:none; padding:0; font-size:14px; color:var(--text-mid);">
+          <li style="padding:6px 0; border-bottom:1px solid var(--border);">・ MSMメソッド全課程修了</li>
+          <li style="padding:6px 0; border-bottom:1px solid var(--border);">・ アスリートアロマトレーナー</li>
+          <li style="padding:6px 0; border-bottom:1px solid var(--border);">・ パパママインストラクター</li>
+          <li style="padding:6px 0; border-bottom:1px solid var(--border);">・ 筋膜リリースインストラクター</li>
+          <li style="padding:6px 0;">・ 高等学校教諭一種免許（保健体育）</li>
+        </ul>
+      </div>
+    </div><!-- /therapist right col -->
+  </div><!-- /therapist-layout -->
+
+</div>
+
+<!-- ⑨ 医学的根拠・社会データ -->
+<div class="sec sec-teal-bg" style="padding:52px 24px;">
+
+  <span class="ttl-en reveal" style="color:rgba(255,255,255,.7); letter-spacing:.3em; font-size:13px;">EVIDENCE &amp; DATA</span>
+  <h2 class="ttl-main reveal" style="color:#fff; font-size:36px; line-height:1.4;">知っておきたい<br><span style="font-size:44px; color:#fff; text-shadow: 0 2px 32px rgba(255,85,0,.6); border-bottom: 4px solid var(--red); padding-bottom: 4px; display:inline-block;">腰痛の真実</span></h2>
+
+  <div class="stat-grid reveal">
+    <div class="stat-item">
+      <div class="stat-num"><span class="count-num" data-target="2800">0</span><span class="stat-unit" style="font-size:13px;">万人</span></div>
+      <div class="stat-badge">日本人4人に1人</div>
+      <div class="stat-label">が腰痛を抱えている</div>
+      <div class="stat-source">出典：厚生労働省</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">No.<span class="stat-unit" style="font-size:52px; line-height:1;">1</span></div>
+      <div class="stat-badge">男女ともに</div>
+      <div class="stat-label">自覚症状1位が腰痛</div>
+      <div class="stat-source">出典：令和4年 国民生活基礎調査（厚労省）</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num stat-highlight"><span class="count-num" data-target="85">0</span><span class="stat-unit">%</span></div>
+      <div class="stat-badge">病院では「異常なし」</div>
+      <div class="stat-label">画像検査で原因が特定されない腰痛</div>
+      <div class="stat-source">出典：腰痛診療ガイドライン（日本整形外科学会）</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num stat-highlight"><span class="count-num" data-target="65">0</span><span class="stat-unit">%</span></div>
+      <div class="stat-badge">1年後も痛みが残存</div>
+      <div class="stat-label">慢性腰痛は放置では治りにくい</div>
+      <div class="stat-source">出典：腰痛診療ガイドライン2019（日本整形外科学会）</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,255,255,.1); border:1.5px solid rgba(255,255,255,.35); border-radius:10px; padding:18px; margin-top:8px;" class="reveal">
+    <div style="font-size:13px; font-weight:bold; color:rgba(255,255,255,.85); letter-spacing:.06em; margin-bottom:10px;">📋 日本整形外科学会 腰痛診療ガイドライン2019 公式見解</div>
+    <p style="font-size:15px; color:#fff; line-height:1.9; font-weight:bold;">
+      「慢性腰痛に対する運動療法は、コルセット・注射・湿布・手術と比較して、最も効果的なアプローチとして<span style="color:#fde68a;">推奨度1（最高位・強く推奨）</span>に位置づけられています」
+    </p>
+    <p style="font-size:12px; color:rgba(255,255,255,.65); margin-top:10px;">参照：腰痛診療ガイドライン2019 改訂第2版 ／ 日本整形外科学会・日本腰痛学会 監修</p>
+  </div>
+
+</div>
+
+<!-- ⑩ 施術の流れ --><div id="flow" style="position:relative; top:-70px;"></div>
+<div class="sec sec-white">
+
+  <span class="ttl-en reveal">FLOW</span>
+  <h2 class="ttl-main reveal">施術の流れ</h2>
+
+  <div class="card-teal reveal" style="text-align:center; padding:14px; margin-bottom:24px;">
+    <strong style="color:var(--teal-deep); font-size:13px;">■ 施術時間の目安</strong><br>
+    <span style="font-size:12px; color:var(--text-mid);">初回：約90〜120分　／　2回目以降：約30〜40分</span>
+  </div>
+
+  <div class="step-item reveal"><div class="step-num">①</div><div class="step-body"><strong>ご予約・ご来院</strong>電話またはLINEで簡単予約。初回はお時間を多めに確保しています。</div></div>
+  <div class="step-item reveal"><div class="step-num">②</div><div class="step-body"><strong>問診票の記入</strong>いつから・どのように・どんな状況で痛むか、これまでの治療歴なども確認します。</div></div>
+  <div class="step-item reveal"><div class="step-num">③</div><div class="step-body"><strong>カウンセリング（30分以上）</strong>個室で丁寧にお話を聞きます。「病院で聞けなかったこと」も遠慮なくどうぞ。腰痛の根本原因を一緒に探します。</div></div>
+  <div class="step-item reveal"><div class="step-num">④</div><div class="step-body"><strong>姿勢・動作の検査</strong>慢性腰痛特化型検査で、あなたの身体のバランスと痛みの本当の原因を特定します。</div></div>
+  <div class="step-item reveal"><div class="step-num">⑤</div><div class="step-body"><strong>施術（筋膜リリース×運動療法）</strong>バキバキ鳴らす施術は一切なし。痛みなく、安心して受けていただけます。施術しながら身体の状態をリアルタイムで説明します。</div></div>
+  <div class="step-item reveal" style="border-bottom:none;"><div class="step-num">⑥</div><div class="step-body"><strong>施術後の確認・今後のプラン説明</strong>施術前後の変化を確認し、セルフケアの指導と改善プランをお伝えします。疑問・不安はすべてここで解消してください。</div></div>
+
+</div>
+
+<!-- ⑩-b LINEでのご予約方法 -->
+<div class="sec sec-pale">
+
+  <span class="ttl-en reveal">HOW TO BOOK</span>
+  <h2 class="ttl-main reveal">LINEでの<br><span class="teal">ご予約方法</span></h2>
+  <p class="ttl-sub reveal">24時間いつでも、たった2ステップで予約できます</p>
+
+  <div class="line-steps">
+
+    <div class="line-step reveal">
+      <div class="line-step-num">STEP 1</div>
+      <div class="line-step-icon">💬</div>
+      <div class="line-step-ttl">友達追加</div>
+      <div class="line-step-body">
+        下のボタンから整体院MOROTEのLINE公式アカウントを友達追加してください。追加後すぐにトーク画面が開きます。
+      </div>
+      <button class="btn-cta ripple-container" onclick="window.open('https://lin.ee/Yty413q','_blank')" style="border:none; font-family:inherit; cursor:pointer; margin-top:16px; display:block; width:100%; max-width:320px; margin-left:auto; margin-right:auto;">▶ 友達追加はこちら</button>
+    </div>
+
+    <div class="line-step-arrow reveal">↓</div>
+
+    <div class="line-step reveal">
+      <div class="line-step-num">STEP 2</div>
+      <div class="line-step-icon">📝</div>
+      <div class="line-step-ttl">メッセージ送信</div>
+      <div class="line-step-body">
+        <p style="margin-bottom:10px;">以下の内容をトーク画面にメッセージでお送りください。</p>
+        <ul>
+          <li>お名前（フルネーム）</li>
+          <li>電話番号</li>
+          <li>ご希望の日時（第1〜第3希望）</li>
+          <li>症状・お悩み</li>
+        </ul>
+        <p style="margin-top:12px; font-size:13px; color:var(--text-light);">ご確認後、担当者よりご連絡いたします。<br>※営業時間外のメッセージは翌営業日に返信いたします。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:24px; background:var(--white); border-radius:10px; padding:16px 18px; border:1px solid var(--border); text-align:center;" class="reveal">
+    <p style="font-size:13px; color:var(--text-mid); line-height:1.9;">お電話でのご予約・ご相談も承っております。</p>
+    <div class="tel-box" style="margin-top:10px; font-size:18px;">
+      <a href="tel:08076211433">📞 080-7621-1433</a>
+    </div>
+    <p style="font-size:12px; color:var(--text-light); margin-top:8px;">営業時間：10:00〜21:00　定休日：水曜・その他不定休</p>
+  </div>
+
+</div>
+
+<!-- ⑪ 料金・返金保証 --><div id="price" style="position:relative; top:-70px;"></div>
+<div class="sec sec-pale">
+
+  <span class="ttl-en reveal">PRICE</span>
+  <h2 class="ttl-main reveal">料金・初回限定特典</h2>
+
+  <!-- 限定オファーバナー -->
+  <div style="background:linear-gradient(135deg,var(--red-dark),var(--red)); border-radius:12px; padding:16px 20px; text-align:center; margin-bottom:20px; box-shadow:0 4px 20px rgba(255,85,0,.35);" class="reveal">
+    <div style="font-size:16px; color:rgba(255,255,255,.95); margin-bottom:8px; letter-spacing:.1em; font-weight:bold;">＼ ご予約の方に限り ／</div>
+    <div style="line-height:1.1; margin-bottom:10px; display:flex; align-items:baseline; justify-content:center; gap:4px;">
+      <span style="font-size:30px; font-weight:900; color:#fff;">先着</span>
+      <span style="font-size:80px; font-weight:900; color:#fff; letter-spacing:-.02em;">3</span>
+      <span style="font-size:30px; font-weight:900; color:#fff;">名様限定</span>
+    </div>
+    <div style="font-size:26px; font-weight:900; color:#fff; letter-spacing:.08em;">7月2日まで</div>
+  </div>
+
+  <!-- 料金ボックス -->
+  <div class="price-box reveal">
+    <div class="price-original">通常施術費 10,000円（税込）</div>
+    <div style="font-size:14px; color:var(--text-light); margin-bottom:8px;">初回カウンセリング付き・<strong>80%OFF</strong>特別価格</div>
+    <div class="price-main">¥<span>1,980</span><sub>（税込）</sub></div>
+    <div style="margin-top:12px;"><span class="badge-red">初回限定・先着3名様のみ</span></div>
+    <div class="price-note">
+      ※先着3名様に達し次第、通常料金（10,000円）に戻ります<br>
+      ※限定価格は初回のみ。2回目以降は1回につき10,000円（税込）
+    </div>
+  </div>
+
+  <!-- なぜ1,980円なのか -->
+  <div class="card reveal" style="border-top: 4px solid var(--teal-dark);">
+    <div style="font-size:18px; font-weight:900; color:var(--text-dark); margin-bottom:16px; text-align:center;">
+      なぜ初回施術費が<span style="color:var(--red);">1,980円</span>なのか？
+    </div>
+    <p style="font-size:15px; color:var(--text-mid); line-height:2; margin-bottom:16px;">
+      「初回だけ安くする」——なんで？と思われる方もいると思います。私が逆の立場でもそう思うかもしれません。ただ、これには2つの理由があります。
+    </p>
+
+    <div style="background:var(--bg-pale); border-left:4px solid var(--teal-dark); border-radius:0 8px 8px 0; padding:16px 18px; margin-bottom:12px;">
+      <div style="font-size:13px; font-weight:bold; color:var(--teal-dark); margin-bottom:6px;">理由① まず「改善できる」を知ってほしいから</div>
+      <p style="font-size:15px; color:var(--text-mid); line-height:1.9;">整形外科に行っても薬と湿布で改善しない、整骨院に通ってもぶり返す——そんな繰り返しで<strong>「自分の腰痛はもう治らない」と諦めているあなたに、ちゃんと改善できることをまず知ってほしい</strong>のです。施術を受けていただかないとその良さも分かりません。だから、まず試しやすい価格にしています。</p>
+    </div>
+
+    <div style="background:var(--bg-pale); border-left:4px solid var(--teal-dark); border-radius:0 8px 8px 0; padding:16px 18px;">
+      <div style="font-size:13px; font-weight:bold; color:var(--teal-dark); margin-bottom:6px;">理由② 初回で「変われる」と感じてもらえる自信があるから</div>
+      <p style="font-size:15px; color:var(--text-mid); line-height:1.9;">初回の施術を受けていただければ、根本的に<strong>「改善できるんじゃないか」という可能性をあなた自身に感じてもらえる</strong>という自信があります。だから安心してお試しください。</p>
+    </div>
+  </div>
+
+  <!-- 返金保証 -->
+  <div class="guarantee-box reveal">
+    <div class="g-ttl">🛡 全額返金保証付き</div>
+    <div class="g-body">
+      効果がなければお金はいただきません。<br>
+      当院の施術で症状が改善されなかった方には、<br>
+      <strong>初回施術費1,980円を全額返金いたします。</strong><br><br>
+      リスクなく、まずお試しください。
+    </div>
+  </div>
+
+</div>
+
+<!-- ⑫ 最終CTA -->
+<div class="cta-band" style="padding:40px 24px;">
+  <h2 style="font-size:22px; font-weight:900; color:#fff; text-align:center; line-height:1.6; margin-bottom:12px;" class="reveal">
+    もし腰痛でお悩みなら<br>
+    <span style="color:#fde68a;">「整体院MOROTE」</span>にご連絡ください
+  </h2>
+  <p class="reveal">あなたの症状に合わせた施術でその辛い腰痛を根本から改善しませんか？<br>重症の方ほど効果を実感していただいています。</p>
+
+  <div class="reveal">
+    <button class="btn-cta ripple-container" onclick="window.open('https://lin.ee/Yty413q','_blank')" style="border:none; width:100%; font-family:inherit; cursor:pointer; font-size:17px;">▶ LINEで24時間 無料相談・予約する</button>
+    <div style="text-align:center; color:rgba(255,255,255,.8); font-size:14px; margin:8px 0;">または</div>
+    <div class="tel-box"><a href="tel:08076211433">📞 080-7621-1433</a></div>
+    <div style="text-align:center; font-size:13px; color:rgba(255,255,255,.8); margin-top:10px;">営業時間：10:00〜21:00　定休日：水曜・その他不定休<br>※施術中は折り返しご連絡します</div>
+  </div>
+</div>
+
+<!-- ⑬ アクセス --><div id="access" style="position:relative; top:-70px;"></div>
+<div class="sec sec-white">
+
+  <span class="ttl-en reveal">ACCESS</span>
+  <h2 class="ttl-main reveal">アクセス</h2>
+
+  <!-- Googleマップ -->
+  <div class="reveal" style="margin-bottom:22px;">
+    <iframe
+      src="https://maps.google.com/maps?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%88%B8%E7%94%B0%E5%B8%82%E5%96%9C%E6%B2%A2%E5%8D%971-4-51+%E6%BB%9D%E6%B2%A2%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3&output=embed&hl=ja&z=16"
+      width="100%"
+      height="280"
+      style="border:0; border-radius:12px; display:block; box-shadow:0 2px 12px rgba(0,0,0,.12);"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="整体院MOROTE アクセスマップ"
+    ></iframe>
+  </div>
+
+  <div class="card reveal">
+    <div style="font-size:14px; color:var(--text-mid); line-height:2.2;">
+      <div style="margin-bottom:10px;">
+        <strong style="color:var(--teal-deep);">■ 住所</strong><br>
+        〒335-0014 埼玉県戸田市喜沢南1-4-51<br>滝沢マンション1階
+      </div>
+      <div style="margin-bottom:10px;">
+        <strong style="color:var(--teal-deep);">■ アクセス</strong><br>
+        ・「七福の湯 戸田店」さん近くの住宅街にある完全予約制サロンです。<br>
+        ・戸田公園駅／西川口駅方面から、お車・自転車で通いやすい立地です。<br>
+        ・近隣にコインパーキング多数あり。
+      </div>
+      <div style="margin-bottom:10px;">
+        <strong style="color:var(--teal-deep);">■ 営業時間</strong><br>
+        10:00〜21:00
+      </div>
+      <div style="margin-bottom:10px;">
+        <strong style="color:var(--teal-deep);">■ 定休日</strong><br>
+        水曜・その他不定休
+      </div>
+      <div>
+        <strong style="color:var(--teal-deep);">■ 電話</strong><br>
+        <a href="tel:08076211433" style="color:#f97316; font-weight:900; font-size:20px; text-decoration:none;">📞 080-7621-1433</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-grid reveal" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:16px;">
+    <div style="position:relative;">
+      <div style="width:100%; padding-top:100%; position:relative; overflow:hidden; border-radius:10px;">
+        <img src="images/room_treatment.jpg" alt="施術室" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="text-align:center; font-size:13px; color:var(--text-mid); margin-top:6px; font-weight:bold;">施術室</div>
+    </div>
+    <div style="position:relative;">
+      <div style="width:100%; padding-top:100%; position:relative; overflow:hidden; border-radius:10px;">
+        <img src="images/room_waiting.jpg" alt="待合室" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="text-align:center; font-size:13px; color:var(--text-mid); margin-top:6px; font-weight:bold;">待合室</div>
+    </div>
+    <div style="position:relative;">
+      <div style="width:100%; padding-top:100%; position:relative; overflow:hidden; border-radius:10px;">
+        <img src="images/room_exterior.jpg" alt="外観" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="text-align:center; font-size:13px; color:var(--text-mid); margin-top:6px; font-weight:bold;">外観</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ⑬-b よくある質問 -->
+<div class="sec sec-white">
+
+  <span class="ttl-en reveal">FAQ</span>
+  <h2 class="ttl-main reveal">よくある<br><span class="teal">ご質問</span></h2>
+
+  <div class="faq-list">
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. どんな施術ですか？痛くないですか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">筋膜リリース・骨盤矯正・運動療法を組み合わせたオーダーメイドの施術です。バキバキ鳴らす施術は一切行いません。痛みを感じる施術ではありませんので、ご安心ください。</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. 保険は使えますか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">申し訳ございませんが、当院は自費診療のみとなっております。健康保険の適用外となりますが、その分、一人ひとりに合わせた根本改善の施術を時間をかけて行うことができます。</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. クレジットカードは使えますか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">はい、各種クレジットカード・電子マネーをご利用いただけます。現金のみのご準備でも問題ございません。</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. 予約なしで行っても大丈夫ですか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">当院は完全予約制となっております。飛び込みでの来院はお受けできない場合がございます。まずはLINEまたはお電話にてご予約をお取りください。</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. 初めてでも不安はないですか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">はい、初めての方でも安心していただけるよう、初回は30分以上かけて丁寧にカウンセリングを行います。女性整体師が担当しますので、男性施術者が苦手な方もご安心ください。</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. 施術はどのくらいの時間がかかりますか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">初回は問診・カウンセリング・検査・施術を含め、約90〜120分程度お時間をいただいております。2回目以降は約30〜40分が目安です。</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. 服装はどうすればいいですか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">動きやすい服装でお越しください。スカートやスーツ等の場合は着替えをご用意しておりますのでご安心ください。手ぶらでお越しいただけます。</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q">
+        <span class="faq-q-text">Q. 病院で「異常なし」と言われましたが診てもらえますか？</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">はい、むしろそのような方を多くご来院いただいています。レントゲン・MRIで異常が見つからない腰痛の多くは、骨ではなく筋肉・筋膜・姿勢のバランスが原因です。当院ではその根本原因を特定し、改善に導きます。</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ⑭ 三択 -->
+<div class="sec sec-pale">
+
+  <span class="ttl-en reveal">YOUR CHOICE</span>
+  <h2 class="ttl-main reveal">あなたには<br>3つの道があります</h2>
+
+  <div class="roads-grid">
+    <div class="road-1 reveal">
+      <strong style="display:block; margin-bottom:4px;">■ 1つ目の道</strong>
+      腰痛のある日々を我慢しながら、何もせずに諦めてしまう道。趣味も旅行も孫との時間も諦め続ける人生。
+    </div>
+
+    <div class="road-2 reveal">
+      <strong style="display:block; margin-bottom:4px;">■ 2つ目の道</strong>
+      「何となく」「近いから」「安いから」という理由で効果を感じられない院に通い続け、時間とお金を無駄にする道。
+    </div>
+
+    <div class="road-3 reveal">
+      <strong style="color:var(--teal-deep); display:block; margin-bottom:4px;">■ 3つ目の道</strong>
+      あなたの症状に正面から向き合う<strong>戸田市唯一の慢性腰痛専門院・整体院MOROTEに来院し、</strong>もう二度とその腰痛を我慢することのない人生を手に入れる道。
+    </div>
+  </div>
+
+  <div style="margin-top:28px; text-align:center; padding:24px 20px; background:var(--white); border-radius:12px; border:1.5px solid var(--teal-light);" class="reveal">
+    <p style="font-size:16px; color:var(--text-dark); font-weight:bold; line-height:1.8; margin-bottom:24px;">
+      今後もその慢性腰痛を我慢し続ける人生でいいですか？<br>
+      <span class="teal">「NO！」と即答できたなら、今すぐご連絡ください。</span>
+    </p>
+    <button class="btn-cta ripple-container" onclick="window.open('https://lin.ee/Yty413q','_blank')" style="border:none; width:100%; font-family:inherit; cursor:pointer;">▶ LINEで無料相談・予約する</button>
+    <a href="tel:08076211433" class="btn-tel">📞 080-7621-1433</a>
+    <div class="open-info">営業時間：10:00〜21:00　定休日：水曜・その他不定休</div>
+  </div>
+
+</div>
+
+<!-- フッター -->
+<div class="lp-footer">
+  <p style="font-size:13px; font-weight:bold; color:#fff; margin-bottom:6px;">整体院MOROTE</p>
+  <p>〒335-0014 埼玉県戸田市喜沢南1-4-51 滝沢マンション1階</p>
+  <p style="margin-top:4px;">TEL：<a href="tel:08076211433" style="color:#f97316; font-weight:bold;">080-7621-1433</a></p>
+  <p style="margin-top:14px;">
+    <a href="#" onclick="openDisclaimer(); return false;" style="margin:0 10px;">免責事項</a>
+    <a href="#" onclick="openPrivacy(); return false;" style="margin:0 10px;">プライバシーポリシー</a>
+  </p>
+  <p style="margin-top:12px; font-size:10px; color:var(--teal-mid);">© 2024 整体院MOROTE All Rights Reserved.</p>
+</div>
+
+</div><!-- /lp -->
+
+<script>
+/* ━━ スクロールアニメーション ━━ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+        // プログレスバーがあれば起動
+        const bars = entry.target.querySelectorAll('.progress-bar');
+        bars.forEach(bar => {
+          bar.style.width = bar.dataset.width || '80%';
+        });
+        // カウントアップ
+        const counters = entry.target.querySelectorAll('.count-num');
+        counters.forEach(counter => animateCount(counter));
+        // メカニズムバー
+        const mechBars = entry.target.querySelectorAll('[id^="bar"]');
+        mechBars.forEach(bar => {
+          bar.style.width = bar.dataset.width || '50%';
+        });
+      }, i * 80);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ━━ statGridのプログレスバー個別起動 ━━ */
+const statGrid = document.querySelector('.stat-grid');
+if (statGrid) {
+  const statObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      statGrid.querySelectorAll('.count-num').forEach(el => animateCount(el));
+      statObs.disconnect();
+    }
+  }, { threshold: 0.3 });
+  statObs.observe(statGrid);
+}
+
+/* ━━ メカニズムバー起動 ━━ */
+const mechVisual = document.getElementById('mechVisual');
+if (mechVisual) {
+  const mechObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      ['bar1','bar2','bar3','bar4','bar5','bar6'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.width = el.dataset.width;
+      });
+      mechObs.disconnect();
+    }
+  }, { threshold: 0.4 });
+  mechObs.observe(mechVisual);
+}
+
+/* ━━ カウントアップ ━━ */
+function animateCount(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 1400;
+  const start = performance.now();
+  const update = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString();
+  };
+  requestAnimationFrame(update);
+}
+
+/* ━━ フローティングCTA ━━ */
+const floatCta = document.getElementById('floatCta');
+const firstCta = document.getElementById('cta-main');
+window.addEventListener('scroll', () => {
+  const rect = firstCta.getBoundingClientRect();
+  if (rect.bottom < 0) {
+    floatCta.classList.add('show');
+  } else {
+    floatCta.classList.remove('show');
+  }
+  /* ヘッダー影 */
+  const header = document.getElementById('lpHeader');
+  if (window.scrollY > 10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+/* ━━ リップルエフェクト ━━ */
+function addRipple(e, btn) {
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const x = e.clientX - rect.left - size / 2;
+  const y = e.clientY - rect.top  - size / 2;
+  const ripple = document.createElement('span');
+  ripple.classList.add('ripple-effect');
+  ripple.style.cssText = `width:${size}px; height:${size}px; left:${x}px; top:${y}px;`;
+  btn.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove());
+}
+
+/* ━━ モーダル ━━ */
+function openModal() {
+  document.getElementById('lineModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('lineModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lineModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+/* ━━ 免責事項モーダル ━━ */
+function openDisclaimer() {
+  document.getElementById('disclaimerModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDisclaimer() {
+  document.getElementById('disclaimerModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('disclaimerModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeDisclaimer();
+});
+
+/* ━━ プライバシーポリシーモーダル ━━ */
+function openPrivacy() {
+  document.getElementById('privacyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePrivacy() {
+  document.getElementById('privacyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('privacyModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closePrivacy();
+});
+
+/* ━━ スムーズスクロール（#リンク） ━━ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ━━ ナビアクティブ状態（スクロール連動） ━━ */
+const navLinks = document.querySelectorAll('.header-nav a[href^="#"]');
+const navSections = ['top', 'features', 'voice', 'flow', 'price', 'access'];
+
+function updateActiveNav() {
+  const scrollY = window.scrollY + 80;
+  let current = 'top';
+  navSections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top + window.scrollY - 80 <= scrollY) {
+      current = id;
+    }
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+
+/* ━━ FAQ アコーディオン ━━ */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // 他を全部閉じる
+    document.querySelectorAll('.faq-q.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
